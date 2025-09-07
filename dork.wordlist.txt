@@ -1,0 +1,141 @@
+# Public documents
+site:{domain} (filetype:doc OR filetype:docx OR filetype:odt OR filetype:rtf OR filetype:sxw OR filetype:psw OR filetype:ppt OR filetype:pptx OR filetype:pps OR filetype:csv OR filetype:pdf OR filetype:xls OR filetype:xlsx) -site:docs.google.com -site:drive.google.com
+
+# Directory listings
+site:{domain} (intitle:"index of" OR "parent directory" OR "directory listing") -inurl:/wp-includes/ -inurl:/icons/
+
+# Configuration files (with sensitive terms)
+site:{domain} (ext:xml OR ext:conf OR ext:cnf OR ext:reg OR ext:inf OR ext:rdp OR ext:cfg OR ext:txt OR ext:ora OR ext:ini OR ext:env OR ext:yml OR ext:yaml OR ext:properties OR ext:config) (intext:password OR intext:secret OR intext:apikey) -site:github.com -site:gitlab.com
+
+# Database files
+site:{domain} (ext:sql OR ext:sqlite OR ext:db OR ext:dbf OR ext:mdb OR ext:accdb) -site:github.com
+
+# Logs
+site:{domain} (ext:log OR ext:out OR ext:err) -site:github.com
+
+# Backups and archives and temp
+site:{domain} (ext:bkf OR ext:bkp OR ext:bak OR ext:old OR ext:backup OR ext:zip OR ext:rar OR ext:7z OR ext:gz OR ext:tgz OR ext:tar)
+site:{domain} (ext:zip OR ext:7z OR ext:rar OR ext:tar OR ext:gz OR ext:tgz) (intext:backup OR intext:db OR intext:dump OR intext:src)
+site:{domain} (ext:bak OR ext:old OR ext:bkp OR ext:bkf OR ext:backup OR ext:tmp OR ext:swp)
+
+
+# Login surfaces
+site:{domain} (inurl:login OR inurl:signin OR inurl:auth OR intitle:login OR intitle:"sign in" OR inurl:admin) -site:accounts.google.com
+
+# SQL error disclosure
+site:{domain} (intext:"You have an error in your SQL syntax" OR intext:"sql syntax near" OR intext:"syntax error has occurred" OR intext:"incorrect syntax near" OR intext:"unexpected end of SQL command" OR intext:"Warning: mysql_connect()" OR intext:"Warning: mysql_query()" OR intext:"Warning: pg_connect()" OR intext:"ODBC Microsoft Access Driver" OR intext:"SQLSTATE") -site:stackoverflow.com
+
+# PHP errors/warnings
+site:{domain} (intext:"PHP Parse error" OR intext:"PHP Warning" OR intext:"PHP Fatal error" OR intext:"Notice: Undefined index" OR intext:"Notice: Undefined variable")
+
+# phpinfo
+site:*.gov.in ext:php (intitle:"phpinfo()" OR "published by the PHP Group" OR "PHP Version")
+
+# Pastes with mentions of the org
+(site:pastebin.com OR site:hastebin.com OR site:dpaste.org OR site:justpaste.it OR site:paste2.org OR site:ideone.com OR site:codepad.org OR site:paste.debian.net OR site:codebeautify.org OR site:codeshare.io) "{domain}"
+
+# Source for secrets/mentions
+(site:github.com OR site:gitlab.com) ("{domain}" OR "{domain} api" OR "{domain} password" OR "{domain} key") -inurl:issues -inurl:pull
+
+# Stack Overflow mentions
+site:stackoverflow.com ("{domain}" OR "{domain}" "api key" OR "{domain}" "callback URL")
+
+# Subdomains
+site:*.{domain} -www.{domain}
+site:*.*.{domain}
+site:*.*.*.{domain}
+site:*.*.*.*.{domain}
+
+#Credentials and secrets
+site:{domain} (ext:env OR ext:yml OR ext:yaml OR ext:properties OR ext:conf OR ext:ini) (intext:password OR intext:secret OR intext:token OR intext:apikey)
+site:{domain} (ext:json OR ext:txt) ("AWS_ACCESS_KEY_ID" OR "aws_secret_access_key" OR "AKIA" OR "ASIA")
+site:{domain} (ext:xml OR ext:config) (intext:"connectionString" OR intext:"jdbc:" OR intext:"db_password")
+site:{domain} ("BEGIN PRIVATE KEY" OR "BEGIN RSA PRIVATE KEY" OR "OPENSSH PRIVATE KEY")
+site:{domain} ext:pem ("PRIVATE KEY" OR "CERTIFICATE")
+site:{domain} (ext:ini OR ext:cfg) (intext:"password=" OR intext:"passwd=" OR intext:"pwd=")
+site:{domain} ext:env ("APP_KEY" OR "DJANGO_SECRET_KEY" OR "SECRET_KEY_BASE" OR "JWT_SECRET")
+
+#Cloud and storage
+site:s3.amazonaws.com "{domain}"
+site:storage.googleapis.com "{domain}"
+site:blob.core.windows.net "{domain}"
+site:digitaloceanspaces.com "{domain}"
+site:{domain} (ext:json OR ext:js) ("AIzaSy" OR "maps.googleapis.com" OR "firebaseio.com")
+site:{domain} (inurl:".well-known/openid-configuration" OR inurl:".well-known/apple-app-site-association" OR inurl:".well-known/assetlinks.json")
+
+#Dev and build artifacts
+site:{domain} (ext:zip OR ext:7z OR ext:tar OR ext:gz) (intext:backup OR intext:source OR intext:db OR intext:dump)
+site:{domain} (ext:log OR ext:out OR ext:err) (intext:exception OR intext:trace OR intext:"stack trace")
+site:{domain} (inurl:.git OR inurl:.svn OR inurl:.hg) "Index of"
+site:{domain} (inurl:".git/config" OR inurl:".git-credentials" OR inurl:".gitignore")
+site:{domain} (inurl:"/debug" OR intitle:"Whitelabel Error Page" OR intext:"NullPointerException")
+site:{domain} (inurl:"/trace" OR intitle:"Whitelabel" OR intext:"Whitelabel Error Page")
+
+#Admin and consoles
+site:{domain} (inurl:admin OR intitle:admin OR inurl:dashboard OR intitle:"control panel")
+site:{domain} (inurl:cpanel OR intitle:phpMyAdmin OR inurl:phpmyadmin)
+site:{domain} intitle:"Grafana" inurl:login
+site:{domain} intitle:"Kibana" (inurl:/app/ OR inurl:/login/)
+site:{domain} intitle:"Jenkins" inurl:login
+site:{domain} intitle:"SonarQube" (inurl:login OR inurl:projects)
+
+#API docs and GraphQL
+site:{domain} (inurl:/swagger OR inurl:/api-docs OR intitle:"Swagger UI")
+site:{domain} (inurl:/redoc OR intitle:"ReDoc")
+site:{domain} (inurl:/graphql OR inurl:/graphiql OR inurl:/playground) intitle:GraphQL
+site:{domain} (ext:json) (intext:"openapi" OR intext:"swagger": "2.0")
+
+#JS sources and sourcemaps
+site:{domain} inurl:".map" ext:map
+site:{domain} ext:js (intext:"TODO" OR intext:"FIXME" OR intext:"@license")
+site:{domain} ext:js (intext:"X-API-KEY" OR intext:"Authorization" OR intext:"Bearer ")
+
+#CI/CD and containers
+site:{domain} (inurl:".github/workflows" OR inurl:".gitlab-ci.yml" OR inurl:".circleci/config")
+site:{domain} (inurl:"docker-compose.yml" OR intitle:"Index of /" inurl:"docker")
+site:{domain} (intitle:"Harbor" "Sign in" OR intitle:"Nexus Repository Manager" OR intitle:"Artifactory")
+site:{domain} (ext:Dockerfile OR inurl:Dockerfile)
+
+#Framework and platform leaks
+site:{domain} (inurl:wp-admin OR inurl:wp-login.php)
+site:{domain} (inurl:wp-config OR inurl:wp-config.php) (ext:bak OR ext:old OR ext:txt)
+site:{domain} "Django settings" ext:py
+site:{domain} (inurl:application.properties OR inurl:application.yml) (intext:password OR intext:secret)
+site:{domain} (inurl:web.config OR "web.xml")
+
+#Email, PII, and office docs
+site:{domain} (filetype:xls OR filetype:xlsx OR filetype:csv) ("@{domain}" OR intext:password OR intext:token)
+site:{domain} (filetype:pdf OR filetype:doc OR filetype:docx) ("internal use only" OR confidential)
+site:{domain} (ext:vcf OR inurl:contacts) ("@{domain}")
+
+#Mobile artifacts
+site:{domain} (inurl:"google-services.json" OR "GoogleService-Info.plist")
+site:{domain} (ext:apk OR ext:ipa) -play.google.com -apps.apple.com
+
+#Error disclosures and footholds
+site:{domain} (intext:"You have an error in your SQL syntax" OR intext:"SQLSTATE" OR intext:"ODBC Driver" OR intext:"psql:" OR intext:"ORA-")
+site:{domain} (intext:"PHP Fatal error" OR intext:"PHP Warning" OR intext:"Stack trace")
+site:{domain} (inurl:login OR inurl:signin OR intitle:"sign in" OR inurl:auth) -site:accounts.google.com
+site:{domain} (inurl:reset OR inurl:forgot) (inurl:password OR intitle:"reset password")
+
+#Open redirects and callback pivots
+site:{domain} (inurl:redirect= OR inurl:returnUrl= OR inurl:next= OR inurl:url=) (http OR https)
+site:{domain} (inurl:callback OR inurl:redirect_uri OR inurl:return_to) (inurl:http)
+site:{domain} (inurl:oob OR inurl:oauth) (intext:client_id OR intext:redirect_uri)
+
+#Robots, sitemaps, and indexing hints
+site:{domain} inurl:robots.txt
+site:{domain} inurl:sitemap.xml
+site:{domain} (intitle:"Index of /" OR "Parent Directory")
+
+#Timeline and cache pivots
+site:{domain} (ext:env OR ext:yml OR ext:yaml OR ext:properties) (intext:password OR intext:secret) after:2024-01-01
+site:{domain} (inurl:backup OR inurl:old OR inurl:tmp) after:2024-01-01
+cache:site:{domain}
+
+#Third-party surfaces
+site:trello.com "{domain}"
+site:replit.com "{domain}"
+site:codeberg.org "{domain}"
+site:bitbucket.org "{domain}"
+site:codeshare.io "{domain}"
