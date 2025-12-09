@@ -1,0 +1,89 @@
+#page_title:
+page.title:"Index of /" AND page.domain:"{domain}"
+page.title:"phpMyAdmin" AND page.domain:"{domain}"
+page.title:"Grafana" AND page.domain:"{domain}"
+page.title:"Kibana" AND page.domain:"{domain}"
+page.title:"SonarQube" AND page.domain:"{domain}"
+page.title:"Jenkins" AND page.domain:"{domain}"
+page.title:"Login" AND page.domain:"{domain}"
+page.title:"Sign in" AND page.domain:"{domain}"
+page.title:"Welcome to nginx" AND page.domain:"{domain}"
+page.title:"403 Forbidden" AND page.domain:"{domain}"
+
+
+#page_domain:
+page.domain:"*.{domain}"
+page.domain:"dev.{domain}"
+page.domain:"staging.{domain}"
+page.domain:"qa.{domain}"
+page.domain:"test.{domain}"
+page.domain:"old.{domain}"
+page.domain:"intranet.{domain}"
+page.domain:"vpn.{domain}"
+page.domain:"mail.{domain}"
+page.domain:"files.{domain}"
+
+
+#filename:
+filename:".env" AND page.domain:"{domain}"
+filename:"backup.sql" AND page.domain:"{domain}"
+filename:"db.sql" AND page.domain:"{domain}"
+filename:"config.php" AND page.domain:"{domain}"
+filename:"wp-config.php" AND page.domain:"{domain}"
+filename:"admin.bak" AND page.domain:"{domain}"
+filename:"settings.json" AND page.domain:"{domain}"
+filename:"private.key" AND page.domain:"{domain}"
+filename:"id_rsa" AND page.domain:"{domain}"
+filename:"docker-compose.yml" AND page.domain:"{domain}"
+
+
+#page_server:
+page.server:"Apache/2.4.49" AND page.domain:"{domain}"
+page.server:"Apache/2.2.8" AND page.domain:"{domain}"
+page.server:"nginx/1.14.0" AND page.domain:"{domain}"
+page.server:"nginx/1.16.1" AND page.domain:"{domain}"
+page.server:"Microsoft-IIS/7.5" AND page.domain:"{domain}"
+page.server:"Microsoft-IIS/6.0" AND page.domain:"{domain}"
+page.server:"Caddy" AND page.domain:"{domain}"
+page.server:"lighttpd/1.4.45" AND page.domain:"{domain}"
+page.server:"openresty/1.13.6.2" AND page.domain:"{domain}"
+page.server:"Jetty/9.4.12.v20180830" AND page.domain:"{domain}"
+
+
+#page_status_redirects:
+page.status:302 AND page.url.keyword:"redirect=" AND page.domain:"{domain}"
+page.status:301 AND page.url.keyword:"url=" AND page.domain:"{domain}"
+page.status:302 AND page.url.keyword:"callback=" AND page.domain:"{domain}"
+page.status:302 AND page.url.keyword:"next=" AND page.domain:"{domain}"
+page.status:302 AND page.url.keyword:"r=" AND page.domain:"{domain}"
+page.status:301 AND page.url.keyword:"continue=" AND page.domain:"{domain}"
+page.status:302 AND page.url.keyword:"goto=" AND page.domain:"{domain}"
+page.status:301 AND page.url.keyword:"to=" AND page.domain:"{domain}"
+page.status:302 AND page.url.keyword:"dest=" AND page.domain:"{domain}"
+page.status:301 AND page.url.keyword:"redir=" AND page.domain:"{domain}"
+
+
+#page_url_paths:
+page.url:"/api/v1/admin" AND page.domain:"{domain}"
+page.url:"/debug" AND page.domain:"{domain}"
+page.url:"/graphql" AND page.domain:"{domain}"
+page.url:"/console" AND page.domain:"{domain}"
+page.url:"/admin" AND page.domain:"{domain}"
+page.url:"/administrator" AND page.domain:"{domain}"
+page.url:"/controlpanel" AND page.domain:"{domain}"
+page.url:"/wp-admin" AND page.domain:"{domain}"
+page.url:"/dashboard" AND page.domain:"{domain}"
+page.url:"/panel" AND page.domain:"{domain}"
+
+
+#page_url_keywords:
+page.url.keyword:"login" AND page.domain:"{domain}"
+page.url.keyword:"reset-password" AND page.domain:"{domain}"
+page.url.keyword:"forgot-password" AND page.domain:"{domain}"
+page.url.keyword:"auth" AND page.domain:"{domain}"
+page.url.keyword:"session" AND page.domain:"{domain}"
+page.url.keyword:"token=" AND page.domain:"{domain}"
+page.url.keyword:"password=" AND page.domain:"{domain}"
+page.url.keyword:"signin" AND page.domain:"{domain}"
+page.url.keyword:"signup" AND page.domain:"{domain}"
+page.url.keyword:"oauth" AND page.domain:"{domain}"
